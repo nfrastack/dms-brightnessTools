@@ -4,6 +4,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 
 PluginComponent {
@@ -75,7 +76,7 @@ PluginComponent {
         id: horizontalPillComponent
         Row {
             spacing: Theme.spacingXS
-            DankIcon {
+            DIcon {
                 name: root.iconName
                 size: root.iconSize
                 color: Theme.surfaceText
@@ -94,7 +95,7 @@ PluginComponent {
         id: verticalPillComponent
         Column {
             spacing: Theme.spacingXS
-            DankIcon {
+            DIcon {
                 name: root.iconName
                 size: root.iconSize
                 color: Theme.surfaceText
@@ -129,13 +130,13 @@ PluginComponent {
                     width: parent.width
                 }
 
-                DankSlider {
+                DSlider {
                     width: parent.width
                     minimum: 0
                     maximum: 100
                     value: root.curPct
                     unit: "%"
-                    leftIcon: root.iconName
+                    startIcon: root.iconName
                     onSliderValueChanged: v => root.setPct(v)
                     onSliderDragFinished: v => root.setPct(v)
                 }
@@ -196,13 +197,13 @@ PluginComponent {
                             color: Theme.surfaceText
                         }
 
-                        DankSlider {
+                        DSlider {
                             width: parent.width
                             minimum: 0
                             maximum: 100
                             value: root.percentForVariant(modelData)
                             unit: "%"
-                            leftIcon: modelData.icon || "brightness_6"
+                            startIcon: modelData.icon || "brightness_6"
                             onSliderValueChanged: v => root.setPctForVariant(modelData, v)
                             onSliderDragFinished: v => root.setPctForVariant(modelData, v)
                         }

@@ -4,6 +4,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import qs.Modules.Plugins
 import "icons.js" as Icons
 
@@ -235,7 +236,7 @@ PluginSettings {
     Row {
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             text: root.refreshing ? "Refreshing..." : "Refresh devices"
             iconName: "refresh"
             buttonHeight: 28
@@ -259,7 +260,7 @@ PluginSettings {
 
     Item { width: 1; height: Appearance.spacing.small; visible: root.variants.length === 0 }
 
-    DankButton {
+    DButton {
         visible: root.variants.length === 0
         text: "Add Slider"
         iconName: "add"
@@ -323,7 +324,7 @@ PluginSettings {
                         anchors.margins: Theme.spacingM
                         spacing: Theme.spacingM
 
-                        DankIcon {
+                        DIcon {
                             name: variantRow.model.icon || "brightness_6"
                             size: Theme.iconSizeSmall
                             color: Theme.surfaceText
@@ -358,7 +359,7 @@ PluginSettings {
                             color: deleteArea.containsMouse ? Theme.errorHover : "transparent"
                             anchors.verticalCenter: parent.verticalCenter
 
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: "delete"
                                 size: 16
@@ -392,7 +393,7 @@ PluginSettings {
 
         Item { width: 1; height: Appearance.spacing.small }
 
-        DankButton {
+        DButton {
             text: "Add Another Slider"
             iconName: "add"
             buttonHeight: 28
@@ -432,7 +433,7 @@ PluginSettings {
                 color: Theme.surfaceText
             }
 
-            DankTextField {
+            DTextField {
                 id: nameField
                 width: parent.width
                 text: root.selectedVariant?.name ?? ""
@@ -446,7 +447,7 @@ PluginSettings {
             id: deviceDropdownLoader
             width: parent.width
             active: true
-            sourceComponent: DankDropdown {
+            sourceComponent: DDropdown {
                 id: deviceDropdown
                 text: "Device"
                 description: "Select a backlight or LED device"
@@ -465,7 +466,7 @@ PluginSettings {
             id: iconDropdownLoader
             width: parent.width
             active: true
-            sourceComponent: DankDropdown {
+            sourceComponent: DDropdown {
                 id: iconDropdown
                 text: "Icon"
                 description: "Material Design icon"
@@ -495,7 +496,7 @@ PluginSettings {
             }
         }
 
-        DankToggle {
+        DToggle {
             id: showInBarToggle
             width: parent.width
             text: "Show as bar pill"
@@ -507,7 +508,7 @@ PluginSettings {
             }
         }
 
-        DankToggle {
+        DToggle {
             id: showInCCToggle
             width: parent.width
             text: "Include in control center"
@@ -519,7 +520,7 @@ PluginSettings {
             }
         }
 
-        DankToggle {
+        DToggle {
             id: useOSDToggle
             width: parent.width
             text: "Show OSD when adjusting"
@@ -547,14 +548,14 @@ PluginSettings {
                 wrapMode: Text.WordWrap
                 width: parent.width
             }
-            DankSlider {
+            DSlider {
                 id: minPctSlider
                 width: parent.width
                 value: root.selectedVariant?.minPercent ?? 1
                 minimum: 0
                 maximum: 100
                 unit: "%"
-                leftIcon: "vertical_align_bottom"
+                startIcon: "vertical_align_bottom"
                 onSliderDragFinished: finalValue => root.saveField("minPercent", finalValue)
             }
         }
@@ -575,14 +576,14 @@ PluginSettings {
                 wrapMode: Text.WordWrap
                 width: parent.width
             }
-            DankSlider {
+            DSlider {
                 id: stepSlider
                 width: parent.width
                 value: root.selectedVariant?.step ?? 5
                 minimum: 1
                 maximum: 25
                 unit: "%"
-                leftIcon: "tune"
+                startIcon: "tune"
                 onSliderDragFinished: finalValue => root.saveField("step", finalValue)
             }
         }
