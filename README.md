@@ -2,12 +2,12 @@
 
 ## About
 
-Brightness Tools is a DankMaterialShell (DMS) plugin that lets you place independent brightness sliders for any backlight or LED device the system exposes such as a display backlight, keyboard backlight, microphone-mute LED, etc. Choosing per-device whether each slider lives in the DankBar, the Control Center, or both.
+Brightness Tools is a Dux Shell (DMS) plugin that lets you place independent brightness sliders for any backlight or LED device the system exposes such as a display backlight, keyboard backlight, microphone-mute LED, etc. Choosing per-device whether each slider lives in the DBar, the Control Center, or both.
 
 ## Features
 
 - One configurable variant per device — display backlight, keyboard backlight, mic LED, ThinkPad indicator LEDs, anything visible in `dms brightness list`
-- Per-variant placement: `Show as bar pill` (DankBar) and/or `Include in control center` (CC detail panel)
+- Per-variant placement: `Show as bar pill` (DBar) and/or `Include in control center` (CC detail panel)
 - Per-variant `Show OSD when adjusting` toggle — slider drag fires DMS's brightness OSD when on, writes silently when off
 - Live, reactive updates from `/sys/class/<class>/<dev>/brightness` so external changes (Fn keys, `brightnessctl`, etc.) are reflected immediately
 - Auto device discovery via `dms brightness list` with a sysfs scan fallback
@@ -34,7 +34,7 @@ Brightness Tools is a DankMaterialShell (DMS) plugin that lets you place indepen
 
 ## Requirements
 
-- DankMaterialShell with the `brightness` capability (any 1.5-beta build is fine)
+- Dux Shell with the `brightness` capability (any 1.5-beta build is fine)
 - `dms` binary on PATH (used by the Refresh devices button to enumerate devices via `dms brightness list`)
 - Optional: `brightnessctl` for the silent (`Show OSD = off`) write path; falls back to `dms ipc` otherwise
 
@@ -58,7 +58,7 @@ Per-variant fields:
 | `name`                | string    | Variant label shown in the list and in Control Center detail.                                 | `Slider <n>`          |
 | `device`              | string    | Device id like `backlight:amdgpu_bl1` or `leds:tpacpi::kbd_backlight`.                        | First detected device |
 | `icon`                | string    | Material Symbols icon name (fuzzy-search dropdown).                                           | `brightness_6`        |
-| `showInBar`           | bool      | Render this variant as a DankBar pill.                                                        | `true`                |
+| `showInBar`           | bool      | Render this variant as a DBar pill.                                                        | `true`                |
 | `showInControlCenter` | bool      | Include this variant in the **Brightness** entry's Control Center detail panel.               | `false`               |
 | `useOSD`              | bool      | Adjust via `dms ipc call brightness …` (shows OSD overlay) instead of silent `brightnessctl`. | `true`                |
 | `minPercent`          | int 0-100 | Lower bound the slider can't go below.                                                        | `1`                   |
