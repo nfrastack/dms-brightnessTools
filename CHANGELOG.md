@@ -1,13 +1,15 @@
+## 1.0.2 2026-12-02 <code at nfrastack dot com>
+
+   ### Changed
+      - use live brightness values for control center sliders
+      - use friendly device names in discovery
+
 ## 1.0.1 2026-12-01 <code at nfrastack dot com>
 
    ### Changed
       - migrate dank widgets to d widgets for dms 2.2 compatibility
       - use starticon instead of deprecated lefticon on sliders
-
-## 1.0.1 2026-05-04 <code at nfrastack dot com>
-
-   ### Changed
-      - Use pluginid instead for settings
+      - use pluginid instead for settings
 
 
 ## 1.0.0 2026-05-03 <code at nfrastack dot com>

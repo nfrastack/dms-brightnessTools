@@ -231,8 +231,9 @@ PluginComponent {
     }
 
     function percentForVariant(v) {
-        // Best-effort: read sysfs synchronously is messy, just default to 50 for the slider initial position.
-        // The slider acts as input rather than display in CC mode.
-        return 50;
+        if (!v || !v.device || typeof BrightnessService === "undefined") return 50;
+        const m = BrightnessService.deviceBrightness;
+        const val = m ? m[v.device] : undefined;
+        return (typeof val === "number" && !isNaN(val)) ? Math.round(val) : 50;
     }
 }
